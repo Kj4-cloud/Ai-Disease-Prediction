@@ -1,0 +1,443 @@
+/* ============================================================
+   Assessment Page — Health Form
+   ============================================================ */
+
+.assess-page {
+  padding-top: 64px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.assess-main {
+  padding: var(--spacing-16) var(--spacing-6) var(--spacing-20);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Progress */
+.assess-progress {
+  width: 100%;
+  max-width: 672px;
+  margin-bottom: var(--spacing-8);
+}
+
+.assess-progress__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: var(--spacing-3);
+}
+
+.assess-progress__label {
+  color: var(--on-surface-variant);
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.assess-progress__step {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.assess-progress__track {
+  height: 8px;
+  width: 100%;
+  background: var(--surface-container-highest);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.assess-progress__fill {
+  height: 100%;
+  background: var(--gradient-primary-horizontal);
+  width: 65%;
+  transition: width 0.5s ease;
+}
+
+/* Form Card */
+.assess-card {
+  width: 100%;
+  max-width: 672px;
+  background: var(--surface-container-lowest);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-8);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.assess-card__accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 100%;
+  background: var(--secondary);
+}
+
+.assess-card__header {
+  margin-bottom: var(--spacing-10);
+}
+
+.assess-card__title {
+  font-size: 1.875rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--spacing-2);
+}
+
+.assess-card__desc {
+  color: var(--on-surface-variant);
+  line-height: 1.6;
+}
+
+.assess-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-10);
+}
+
+/* Input Row Grid */
+.assess-form__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-8);
+}
+
+/* Input Group */
+.assess-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.assess-input-group__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  margin-left: 0.25rem;
+}
+
+.assess-input-group__input,
+.assess-input-group__select {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  background: var(--surface-container-low);
+  border-radius: var(--radius-xl);
+  font-size: 1rem;
+  color: var(--on-surface);
+  transition: all 0.2s ease;
+}
+
+.assess-input-group__input::placeholder {
+  color: var(--outline);
+}
+
+.assess-input-group__input:focus,
+.assess-input-group__select:focus {
+  background: white;
+  box-shadow: 0 0 0 2px rgba(0, 82, 209, 0.2);
+}
+
+.assess-input-group__select {
+  appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23717786' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1.25rem;
+  padding-right: 3rem;
+}
+
+/* Slider */
+.assess-slider {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+  padding: var(--spacing-4) 0;
+}
+
+.assess-slider__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.assess-slider__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  margin-left: 0.25rem;
+}
+
+.assess-slider__badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--primary-fixed);
+  color: var(--on-primary-fixed);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+}
+
+.assess-slider__input {
+  width: 100%;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  height: 8px;
+}
+
+.assess-slider__input::-webkit-slider-runnable-track {
+  background: var(--surface-container-highest);
+  height: 8px;
+  border-radius: 4px;
+}
+
+.assess-slider__input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: var(--primary);
+  margin-top: -6px;
+  border: 2px solid white;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.assess-slider__input::-moz-range-track {
+  background: var(--surface-container-highest);
+  height: 8px;
+  border-radius: 4px;
+}
+
+.assess-slider__input::-moz-range-thumb {
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 2px solid white;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.assess-slider__labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: var(--outline);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+/* Checkboxes */
+.assess-checkboxes__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  margin-left: 0.25rem;
+  margin-bottom: var(--spacing-4);
+  display: block;
+}
+
+.assess-checkboxes__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-4);
+}
+
+.assess-checkbox {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-4);
+  border-radius: var(--radius-xl);
+  background: var(--surface-container-low);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.assess-checkbox:hover {
+  background: var(--surface-container-high);
+}
+
+.assess-checkbox__input {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 0.25rem;
+  border: 2px solid var(--outline-variant);
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.assess-checkbox__text {
+  margin-left: var(--spacing-4);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--on-surface);
+  transition: color 0.2s ease;
+}
+
+.assess-checkbox:hover .assess-checkbox__text {
+  color: var(--primary);
+}
+
+/* Submit */
+.assess-form__submit-section {
+  padding-top: var(--spacing-6);
+}
+
+.assess-form__submit {
+  width: 100%;
+  padding: 1.25rem;
+  background: var(--gradient-primary-horizontal);
+  color: var(--on-primary);
+  font-weight: 700;
+  font-size: 1.125rem;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 4px 16px -2px rgba(0, 82, 209, 0.2);
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-3);
+}
+
+.assess-form__submit:hover {
+  box-shadow: 0 8px 24px -4px rgba(0, 82, 209, 0.3);
+  transform: scale(0.99);
+}
+
+.assess-form__disclaimer {
+  text-align: center;
+  margin-top: var(--spacing-6);
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+  opacity: 0.7;
+}
+
+.assess-form__disclaimer a {
+  text-decoration: underline;
+}
+
+.assess-form__disclaimer a:hover {
+  color: var(--primary);
+}
+
+/* Why This Matters */
+.assess-context {
+  width: 100%;
+  max-width: 896px;
+  margin-top: var(--spacing-16);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-8);
+}
+
+.assess-context__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.assess-context__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-4);
+}
+
+.assess-context__desc {
+  color: var(--on-surface-variant);
+  line-height: 1.7;
+  margin-bottom: var(--spacing-6);
+}
+
+.assess-context__badges {
+  display: flex;
+  gap: var(--spacing-4);
+}
+
+.assess-context__badge {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.assess-context__badge--green {
+  color: var(--secondary);
+}
+
+.assess-context__badge--blue {
+  color: var(--primary);
+}
+
+.assess-context__image-wrapper {
+  background: var(--surface-container-low);
+  border-radius: var(--radius-xl);
+  padding: 0.5rem;
+  position: relative;
+}
+
+.assess-context__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  filter: grayscale(100%);
+  transition: filter 0.7s ease;
+}
+
+.assess-context__image:hover {
+  filter: grayscale(0%);
+}
+
+.assess-context__expert-card {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  padding: var(--spacing-4);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  max-width: 180px;
+}
+
+.assess-context__expert-label {
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.25rem;
+}
+
+.assess-context__expert-text {
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+@media (min-width: 768px) {
+  .assess-card {
+    padding: var(--spacing-12);
+  }
+
+  .assess-form__row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .assess-checkboxes__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .assess-context {
+    grid-template-columns: 2fr 1fr;
+  }
+}

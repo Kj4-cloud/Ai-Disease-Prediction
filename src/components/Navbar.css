@@ -1,0 +1,100 @@
+/* ============================================================
+   Navbar — Glassmorphic Top Navigation
+   ============================================================ */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-sm);
+  height: 64px;
+}
+
+.navbar__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  padding: 0 var(--spacing-6);
+  max-width: 1536px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.navbar__brand {
+  font-family: var(--font-headline);
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--primary);
+  letter-spacing: -0.04em;
+}
+
+.navbar__links {
+  display: none;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.navbar__link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #475569;
+  transition: color 0.2s ease;
+}
+
+.navbar__link:hover {
+  color: var(--primary);
+}
+
+.navbar__link--active {
+  color: var(--primary);
+  font-weight: 700;
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 4px;
+}
+
+.navbar__cta {
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--on-primary);
+  background: var(--gradient-primary);
+  border-radius: var(--radius-xl);
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.navbar__cta:hover {
+  opacity: 0.92;
+}
+
+.navbar__cta:active {
+  transform: scale(0.95);
+}
+
+/* Mobile menu button */
+.navbar__mobile-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--on-surface);
+  font-size: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .navbar__inner {
+    padding: 0 var(--spacing-12);
+  }
+
+  .navbar__links {
+    display: flex;
+  }
+
+  .navbar__mobile-toggle {
+    display: none;
+  }
+}
